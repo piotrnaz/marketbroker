@@ -164,7 +164,7 @@ services:
     container_name: questdb
     hostname: questdb
     ports:
-      - "${EXPOSE_IP}:8812:8812"
+      - "0.0.0.0:8812:8812"
       - "${EXPOSE_IP}:9000:9000"
       - "127.0.0.1:9009:9009"
       - "127.0.0.1:9003:9003"
