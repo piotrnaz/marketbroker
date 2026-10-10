@@ -77,7 +77,21 @@ while (( $(date -d "${start}" +%s) < $(date -d "${end}" +%s) )); do
 
     # Download the data
     if [ ! -s ./cache2/${instrument}-${formatted_start_file}h_ticks.json ]; then
-        wget --retry-on-http-error=500,503,504 --waitretry=2 -t 2 --header="Accept-Encoding: gzip, deflate, br" --compression=auto https://jetta.dukascopy.com/v1/ticks/${instrument}/${formatted_start} -O ./cache2/${instrument}-${formatted_start_file}h_ticks.json -U "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+        wget --retry-on-http-error=500,503,504 --waitretry=2 -t 2 \
+        --header 'accept-encoding: gzip, deflate, br, zstd' \
+        --header 'cache-control: no-cache' \
+        --header 'pragma: no-cache' \
+        --header 'priority: u=0, i' \
+        --header "referer: https://jetta.dukascopy.com/v1/ticks/${instrument}/${formatted_start}" \
+        --header 'sec-ch-ua: "Chromium";v="154", "Google Chrome";v="154", "Not A(Brand";v="99"' \
+        --header 'sec-ch-ua-mobile: ?0' \
+        --header 'sec-ch-ua-platform: "macOS"' \
+        --header 'sec-fetch-dest: document' \
+        --header 'sec-fetch-mode: navigate' \
+        --header 'sec-fetch-site: same-origin' \
+        --header 'upgrade-insecure-requests: 1' \
+        --user-agent 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36' \
+        https://jetta.dukascopy.com/v1/ticks/${instrument}/${formatted_start} -O ./cache2/${instrument}-${formatted_start_file}h_ticks.json
         sleep 1
     else
         echo "File exists: ./cache2/${instrument}-${formatted_start_file}h_ticks.json"
