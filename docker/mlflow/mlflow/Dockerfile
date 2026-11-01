@@ -1,4 +1,5 @@
-FROM python:3.12.13-slim-bookworm
+# FROM python:3.12.13-slim
+FROM ghcr.io/mlflow/mlflow:v3.7.0
 
 COPY requirements.txt /tmp/requirements.txt
 RUN pip install --no-cache-dir -r /tmp/requirements.txt \

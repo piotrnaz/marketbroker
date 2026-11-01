@@ -63,7 +63,6 @@ services:
         image: mlflow
         container_name: mlflow
         depends_on:
-            - mc
             - minio
         ports:
             - "5000:5000"
@@ -73,7 +72,7 @@ services:
             - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}
             - MLFLOW_S3_IGNORE_TLS=true
             - MLFLOW_SERVER_ALLOWED_HOSTS="*"
-            - DO_NOT_TRACK: "true"
+            - DO_NOT_TRACK="true"
 
         command: mlflow server --backend-store-uri mysql+pymysql://${MYSQL_USER}:${MYSQL_PASSWORD}@mysql8:3306/${MYSQL_DATABASE} --default-artifact-root s3://mlflow/ --allowed-hosts "*" --host 0.0.0.0 --port=5000
 #        command: mlflow server --backend-store-uri mysql+pymysql://${MYSQL_USER}:${MYSQL_PASSWORD}@mysql8:3306/${MYSQL_DATABASE} --artifacts-destination s3://mlflow/ --serve-artifacts --host 0.0.0.0 --port=5000
