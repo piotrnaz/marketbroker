@@ -203,6 +203,8 @@ class TD365SessionService(
             log.error("Reconnect failed, too many attempts")
             sessionStop()
         }
+        log.info("sessionState: $sessionState")
+        log.info("reconnect_attempts: $reconnect_attempts")
         if (sessionState==1) {
 
             val account = liveAccounts!!.app_metadata?.trading_accounts?.first { it?.id == selectedAccountId }

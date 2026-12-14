@@ -9,8 +9,12 @@ table_base="DUKASCOPY_${instrument_id}_OHLC"
 last_date=$(curl -s -G http://localhost:9000/exec --data-urlencode "query=select to_str(max(dateadd('d',1,timestamp)), 'yyyy-MM-dd') as timestamp FROM ${table_base}_1S" | jq -r '.dataset[0][0]')
 echo "Last date +1 day: $last_date"
 
+# last_date="2026-11-01"
+
 today=$(date +%Y-%m-%d)
 echo "Today: $today"
+
+# today="2026-11-21"
 
 if [ "$last_date" == "$today" ]; then
     echo "Last date is equal to today, skipping..."
